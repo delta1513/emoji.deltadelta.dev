@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Picker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/emoji-mart@latest/dist/browser.js"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex flex-col">
+    <main class="flex-grow container mx-auto px-4 py-8">
+        <h1 class="text-4xl font-bold text-center mb-4">Emoji Picker</h1>
+        <p class="text-gray-400 text-center mb-8">A dead simple emoji picker. Select to copy to your clipboard!</p>
+
+        <div id="picker-container" class="flex justify-center mb-8"></div>
+        <p id="copy-status" class="text-gray-400 text-center hidden">Copied <span id="copied-emoji"></span> to clipboard!</p>
+    </main>
+
+    <footer class="bg-gray-800 py-4">
+        <nav class="container mx-auto px-4 flex justify-center space-x-6">
+            <a href="https://deltadelta.dev/" class="text-gray-400 hover:text-white transition-colors">Home</a>
+            <a href="/about" class="text-gray-400 hover:text-white transition-colors">About</a>
+            <a href="https://github.com/delta1513/emoji.deltadelta.dev" class="text-gray-400 hover:text-white transition-colors" target="_blank">GitHub</a>
+        </nav>
+    </footer>
+
+    <script>
+        const pickerOptions = {
+            onEmojiSelect: (emoji) => {
+                navigator.clipboard.writeText(emoji.native)
+                    .then(() => {
+                        const statusElement = document.getElementById('copy-status');
+                        const emojiElement = document.getElementById('copied-emoji');
+                        emojiElement.textContent = emoji.native;
+                        statusElement.classList.remove('hidden');
+                        setTimeout(() => {
+                            statusElement.classList.add('hidden');
+                        }, 2000);
+                    })
+                    .catch(err => {
+                        console.error('Failed to copy emoji:', err);
+                    });
+            },
+            theme: 'dark'
+        };
+
+        const picker = new EmojiMart.Picker(pickerOptions);
+        document.getElementById('picker-container').appendChild(picker);
+    </script>
+</body>
+</html>
